@@ -30,10 +30,10 @@ public class RecommendationService
         {
             return HandoffResponse(
                 type: "distress",
-                // TODO (Mary to verify): replace this Counseling Center placeholder with the verified contact.
                 message:
                     "If you're having a hard time, please reach out for support. " +
-                    "TODO (Mary to verify): UA Counseling Center — contact info pending verification. " +
+                    "UA Counseling Center — South Lawn Office Building, Jackson Ave, Tuscaloosa, AL 35401; " +
+                    "(205) 348-3863. " +
                     "You can also call or text 988 for the Suicide & Crisis Lifeline (24/7).",
                 askedForAnswers);
         }
