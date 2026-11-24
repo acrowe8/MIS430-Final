@@ -85,6 +85,16 @@
           <section id="recommendation-panel" aria-labelledby="recommendation-heading" hidden>
             <p class="eyebrow">Your next step</p>
             <h2 id="recommendation-heading" class="h3 fw-bold" tabindex="-1">Finding your support…</h2>
+            <section id="human-contact" class="human-contact border rounded-3 p-3 mb-3" aria-labelledby="human-contact-heading" hidden>
+              <h3 id="human-contact-heading" class="h6 fw-bold mb-2">Talk to a person</h3>
+              <p id="human-contact-name" class="small mb-2"></p>
+              <div id="human-contact-links" class="d-flex flex-wrap gap-2"></div>
+              <p id="human-contact-fallback" class="small text-secondary mt-2 mb-0" hidden>This resource hasn’t listed contact information. The Capstone Center for Student Success can help you find your next step.</p>
+              <div class="border-top pt-2 mt-2">
+                <p class="small mb-1">Another contact: UA Student Center Information Desk</p>
+                <a class="btn btn-sm btn-outline-dark" href="tel:2053486063">Call (205) 348-6063</a>
+              </div>
+            </section>
             <p id="recommendation-context" class="small text-secondary"></p>
             <p id="recommendation-loading" role="status" aria-live="polite"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Finding the right UA resource for you…</p>
             <div id="recommendation-error" class="alert alert-danger" role="alert" hidden></div>

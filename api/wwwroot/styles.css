@@ -29,4 +29,7 @@ textarea.form-control { resize: vertical; min-height: 92px; }
 .resource-details dd { margin-top: .25rem; overflow-wrap: anywhere; }
 .resource-details a { color: var(--crimson); }
 .handoff-message { white-space: pre-line; }
+.human-contact { background: #f7e9ec; }
+.human-contact .btn { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+#recommendation-panel { scroll-margin-top: 1rem; }
 @media (prefers-reduced-motion: reduce) { .spinner-border { animation: none; } }
