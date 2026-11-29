@@ -342,7 +342,8 @@ async function loadRecommendation(payload) {
     renderRecommendation(result);
     heading.focus();
     // Bring the top-of-recommendation contact option into view even after a long course list.
-    document.querySelector('#recommendation-panel').scrollIntoView({ block: 'start', behavior: 'instant' });
+    // 'auto' (not 'instant') so older Chrome doesn't throw and skip settling the panel in view.
+    document.querySelector('#recommendation-panel').scrollIntoView({ block: 'start', behavior: 'auto' });
   } catch (error) {
     if (version !== recommendationVersion) return;
     heading.textContent = 'Let’s try that again.';
@@ -401,6 +402,7 @@ function renderRecommendation(result) {
   heading.textContent = displayText(result.resource_name);
   renderHumanContact(result);
   document.querySelector('#resource-reason').textContent = displayText(result.reason);
+  document.querySelector('#resource-expect-text').textContent = displayText(result.what_to_expect);
   const location = document.querySelector('#resource-location');
   location.replaceChildren();
   if (result.is_online === true) {
