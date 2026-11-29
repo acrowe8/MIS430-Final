@@ -319,7 +319,7 @@ async function loadRecommendation(payload) {
   heading.focus();
   document.querySelector('#recommendation-context').textContent = selectedCourse
     ? `${courseLabel(selectedCourse)} · ${assignmentTypes.get(selectedAssignmentType)}` : '';
-  for (const id of ['recommendation-error', 'retry-recommendation', 'recommendation-resource', 'recommendation-handoff', 'recommendation-refusal']) {
+  for (const id of ['recommendation-error', 'retry-recommendation', 'recommendation-resource', 'recommendation-handoff', 'recommendation-refusal', 'human-contact']) {
     document.querySelector(`#${id}`).hidden = true;
   }
   document.querySelector('#recommendation-loading').hidden = false;
@@ -341,6 +341,8 @@ async function loadRecommendation(payload) {
     if (version !== recommendationVersion) return;
     renderRecommendation(result);
     heading.focus();
+    // Bring the top-of-recommendation contact option into view even after a long course list.
+    document.querySelector('#recommendation-panel').scrollIntoView({ block: 'start', behavior: 'instant' });
   } catch (error) {
     if (version !== recommendationVersion) return;
     heading.textContent = 'Let’s try that again.';
@@ -383,6 +385,7 @@ function addLink(container, text, href) {
 
 function renderRecommendation(result) {
   const heading = document.querySelector('#recommendation-heading');
+  document.querySelector('#human-contact').hidden = true;
   document.querySelector('#recommendation-refusal').hidden = !(result.declined_assignment_help === true
     || recommendationRequest?.asked_for_answers === true);
   if (result.type !== 'recommendation') {
@@ -396,6 +399,7 @@ function renderRecommendation(result) {
     return;
   }
   heading.textContent = displayText(result.resource_name);
+  renderHumanContact(result);
   document.querySelector('#resource-reason').textContent = displayText(result.reason);
   const location = document.querySelector('#resource-location');
   location.replaceChildren();
@@ -429,4 +433,40 @@ function renderRecommendation(result) {
   document.querySelector('#resource-stale').hidden = result.is_stale !== true;
   document.querySelector('#resource-syllabus').hidden = result.show_syllabus_tip !== true;
   document.querySelector('#recommendation-resource').hidden = false;
+}
+
+function renderHumanContact(result) {
+  const rawEmail = typeof result.contact_email === 'string' ? result.contact_email.trim() : '';
+  const rawPhone = typeof result.contact_phone === 'string' ? result.contact_phone.trim() : '';
+  // Only build contact links from usable addresses/numbers; never accept URI schemes or headers.
+  let email = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(rawEmail) ? rawEmail : '';
+  const digits = rawPhone.replace(/\D/g, '');
+  let phone = /^\+?[\d ().-]+$/.test(rawPhone) && digits.length >= 7 && digits.length <= 15 ? rawPhone : '';
+  const useFallback = !email && !phone;
+  if (useFallback) {
+    // Official fallback: https://success.ua.edu/ (checked November 23, 2026).
+    email = 'ccssinfo@ua.edu';
+    phone = '(205) 348-7011';
+  }
+  document.querySelector('#human-contact-name').textContent = useFallback
+    ? 'Capstone Center for Student Success'
+    : (typeof result.resource_name === 'string' && result.resource_name.trim() ? result.resource_name.trim() : 'Resource contact');
+  const links = document.querySelector('#human-contact-links');
+  links.replaceChildren();
+  if (email) {
+    const link = document.createElement('a');
+    link.className = 'btn btn-sm btn-outline-dark';
+    link.textContent = `Email ${email}`;
+    link.href = `mailto:${encodeURIComponent(email).replace('%40', '@')}`;
+    links.append(link);
+  }
+  if (phone) {
+    const link = document.createElement('a');
+    link.className = 'btn btn-sm btn-outline-dark';
+    link.textContent = `Call ${phone}`;
+    link.href = `tel:${phone.replace(/[^\d+]/g, '')}`;
+    links.append(link);
+  }
+  document.querySelector('#human-contact-fallback').hidden = !useFallback;
+  document.querySelector('#human-contact').hidden = false;
 }
