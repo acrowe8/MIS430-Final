@@ -7,6 +7,7 @@ Keep this file current. Update it in the same commit when you finish work.
 | What’s working | Files |
 |---|---|
 | DB schema + seed (subjects, courses, resources, schedules, etc.) | `/database/schema.sql`, `/database/seed.sql`, `/database/data/` |
+| `what_to_expect` filled for all 43 resources (Mary's 11/29 sheet) | `/database/update_what_to_expect.sql` (applied on JawsDB) |
 | `.env` loading in Development; Heroku config vars in prod | `/api/Program.cs`, repo-root `.env` (local only, gitignored) |
 | MySQL connection from `JAWSDB_URL` | `/api/Services/DatabaseConfig.cs` |
 | `GET /api/courses?search=` | `/api/Controllers/CoursesController.cs`, `/api/Services/CourseService.cs`, `/api/Models/Course.cs` |
